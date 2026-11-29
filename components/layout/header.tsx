@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -5,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
+import { ScrambleText } from "@/components/ui/scramble-text";
 
 const navigation = [
   {
@@ -128,6 +130,7 @@ type MenuKey = (typeof navigation)[number]["key"];
 
 export function Header() {
   const headerRef = useRef<HTMLElement>(null);
+
   const [activeMenu, setActiveMenu] = useState<MenuKey | null>(null);
   const [previousColor, setPreviousColor] = useState("#101010");
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -136,8 +139,10 @@ export function Header() {
   const activateMenu = (key: MenuKey) => {
     setActiveMenu((current) => {
       if (current === key) return current;
+
       const previous = navigation.find((item) => item.key === current);
       setPreviousColor(previous?.color ?? "#101010");
+
       return key;
     });
   };
@@ -147,6 +152,7 @@ export function Header() {
       setActiveMenu(null);
       return;
     }
+
     activateMenu(key);
   };
 
@@ -185,6 +191,7 @@ export function Header() {
       onMouseLeave={() => setActiveMenu(null)}
     >
       <div className="header-inner color-nav__inner">
+        {/* Brand */}
         <Link
           href="/"
           className="brand color-nav__brand"
@@ -194,10 +201,20 @@ export function Header() {
             setMobileOpen(false);
           }}
         >
-          <span>{siteConfig.name}</span>
-          <small>{siteConfig.tagline}</small>
+          <span>
+            <ScrambleText trigger="hover" duration={550}>
+              {siteConfig.name}
+            </ScrambleText>
+          </span>
+
+          <small>
+            <ScrambleText trigger="hover" duration={450}>
+              {siteConfig.tagline}
+            </ScrambleText>
+          </small>
         </Link>
 
+        {/* Desktop navigation */}
         <nav className="color-nav__desktop" aria-label="Main navigation">
           {navigation.map((item) => {
             const isActive = activeMenu === item.key;
@@ -214,13 +231,20 @@ export function Header() {
                 onFocus={() => activateMenu(item.key)}
                 onClick={() => toggleMenu(item.key)}
               >
-                {item.label}
-                <span className="color-nav__trigger-line" aria-hidden="true" />
+                <ScrambleText trigger="hover" duration={450}>
+                  {item.label}
+                </ScrambleText>
+
+                <span
+                  className="color-nav__trigger-line"
+                  aria-hidden="true"
+                />
               </button>
             );
           })}
         </nav>
 
+        {/* Mobile menu toggle */}
         <button
           className="color-nav__mobile-toggle"
           type="button"
@@ -237,6 +261,7 @@ export function Header() {
         </button>
       </div>
 
+      {/* Desktop dropdown */}
       {activeItem && (
         <div
           key={activeItem.key}
@@ -252,9 +277,23 @@ export function Header() {
         >
           <div className="color-nav__panel-inner">
             <div className="color-nav__panel-copy">
-              <span className="color-nav__eyebrow">{activeItem.eyebrow}</span>
-              <h2>{activeItem.heading}</h2>
-              <p>{activeItem.description}</p>
+              <span className="color-nav__eyebrow">
+                <ScrambleText trigger="mount" duration={500}>
+                  {activeItem.eyebrow}
+                </ScrambleText>
+              </span>
+
+              <h2>
+                <ScrambleText trigger="mount" duration={850}>
+                  {activeItem.heading}
+                </ScrambleText>
+              </h2>
+
+              <p>
+                <ScrambleText trigger="hover" duration={650}>
+                  {activeItem.description}
+                </ScrambleText>
+              </p>
             </div>
 
             <div className="color-nav__panel-links">
@@ -267,9 +306,19 @@ export function Header() {
                   onClick={() => setActiveMenu(null)}
                 >
                   <span>
-                    <strong>{link.label}</strong>
-                    <small>{link.description}</small>
+                    <strong>
+                      <ScrambleText trigger="hover" duration={450}>
+                        {link.label}
+                      </ScrambleText>
+                    </strong>
+
+                    <small>
+                      <ScrambleText trigger="hover" duration={550}>
+                        {link.description}
+                      </ScrambleText>
+                    </small>
                   </span>
+
                   <ArrowUpRight
                     size={21}
                     strokeWidth={1.7}
@@ -279,12 +328,16 @@ export function Header() {
               ))}
             </div>
           </div>
+
           <span className="color-nav__panel-number" aria-hidden="true">
-            {activeItem.number}
+            <ScrambleText trigger="mount" duration={500}>
+              {activeItem.number}
+            </ScrambleText>
           </span>
         </div>
       )}
 
+      {/* Mobile navigation */}
       {mobileOpen && (
         <nav
           id="color-nav-mobile"
@@ -317,10 +370,21 @@ export function Header() {
                   }
                 >
                   <span className="color-nav__mobile-number">
-                    {item.number}
+                    <ScrambleText trigger="hover" duration={400}>
+                      {item.number}
+                    </ScrambleText>
                   </span>
-                  <span>{item.label}</span>
-                  <span className="color-nav__mobile-symbol" aria-hidden="true">
+
+                  <span>
+                    <ScrambleText trigger="hover" duration={500}>
+                      {item.label}
+                    </ScrambleText>
+                  </span>
+
+                  <span
+                    className="color-nav__mobile-symbol"
+                    aria-hidden="true"
+                  >
                     {isExpanded ? "−" : "+"}
                   </span>
                 </button>
@@ -330,7 +394,12 @@ export function Header() {
                   className="color-nav__mobile-links"
                   hidden={!isExpanded}
                 >
-                  <p>{item.description}</p>
+                  <p>
+                    <ScrambleText trigger="hover" duration={650}>
+                      {item.description}
+                    </ScrambleText>
+                  </p>
+
                   {item.links.map((link) => (
                     <Link
                       key={link.label}
@@ -340,7 +409,10 @@ export function Header() {
                         setMobileActive(null);
                       }}
                     >
-                      {link.label}
+                      <ScrambleText trigger="hover" duration={500}>
+                        {link.label}
+                      </ScrambleText>
+
                       <ArrowUpRight size={18} aria-hidden="true" />
                     </Link>
                   ))}
