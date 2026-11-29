@@ -3,8 +3,11 @@ import Link from "next/link";
 import {
   ArrowDownRight,
   ArrowUpRight,
-  MoveUpRight,
-  Sparkles,
+  Clapperboard,
+  MessageCircle,
+  Play,
+  Users,
+  Zap,
 } from "lucide-react";
 
 import { HeroCard } from "./hero-card";
@@ -13,56 +16,55 @@ export function HeroGrid() {
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:gap-4">
 
-      {/* Main introduction card */}
+      {/* Main brand introduction */}
       <HeroCard
         delay={0.05}
-        ariaLabel="Introduction to The 5th Avenue"
-        className="group relative min-h-[390px] rounded-[1.75rem] bg-[#F0ECE5] p-7 text-[#171717] sm:col-span-2 sm:p-10 lg:col-span-7 lg:row-span-2 lg:min-h-[510px]"
+        ariaLabel="Introduction to 5th Avenue"
+        className="group relative min-h-[430px] rounded-[1.75rem] bg-[#FFD400] p-7 text-[#101010] sm:col-span-2 sm:p-10 lg:col-span-7 lg:row-span-2 lg:min-h-[510px]"
       >
         <div className="relative z-10 flex h-full flex-col justify-between">
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-black/50">
-              The 5th Avenue / 001
+
+          <div className="flex items-center justify-between gap-4">
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em]">
+              5th Avenue / Bells University
             </span>
 
-            <span className="flex items-center gap-2 rounded-full border border-black/10 px-3 py-1.5 text-[10px] uppercase tracking-wider">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#B8F400]" />
-              Discover something different
+            <span className="rounded-full border border-black/20 px-3 py-2 text-[9px] font-bold uppercase tracking-wider">
+              Campus media
             </span>
           </div>
 
           <div className="max-w-[650px] py-12">
-            <p className="mb-5 text-xs font-medium uppercase tracking-[0.2em] text-black/50">
-              An introduction
+            <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em]">
+              Creativity. Conversations. Fun.
             </p>
 
-            <h1 className="font-serif text-[clamp(3.5rem,8vw,7.2rem)] leading-[0.88] tracking-[-0.065em]">
-              Not just
+            <h1 className="text-[clamp(3.7rem,8vw,7.4rem)] font-black leading-[0.82] tracking-[-0.085em]">
+              CAMPUS
               <br />
-              another
+              HAS A
               <br />
-              <span className="italic text-[#8A8176]">
-                avenue.
-              </span>
+              <span className="text-white">VOICE.</span>
             </h1>
 
-            <p className="mt-7 max-w-[390px] text-sm leading-7 text-black/60 sm:text-base">
-              A different perspective, a distinctive experience,
-              and a place where the details matter.
+            <p className="mt-7 max-w-[390px] text-sm leading-7 text-black/70 sm:text-base">
+              And we're giving it a platform. Discover the people,
+              opinions, games and stories making campus life
+              entertaining.
             </p>
 
             <Link
-              href="#about"
-              className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#171717] px-6 py-4 text-[11px] font-semibold uppercase tracking-[0.15em] text-white transition-all duration-300 hover:bg-[#FF5A5F] hover:text-[#171717]"
+              href="#latest-drops"
+              className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#101010] px-6 py-4 text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-all duration-300 hover:bg-white hover:text-black"
             >
-              Discover our story
-              <MoveUpRight size={16} />
+              Explore 5th Avenue
+              <ArrowUpRight size={17} />
             </Link>
           </div>
 
-          <div className="flex items-end justify-between border-t border-black/10 pt-5">
-            <span className="text-[10px] uppercase tracking-[0.18em] text-black/40">
-              A closer look starts here
+          <div className="flex items-center justify-between border-t border-black/20 pt-5">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-black/50">
+              Your campus. Your stories.
             </span>
 
             <ArrowDownRight
@@ -74,174 +76,153 @@ export function HeroGrid() {
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-20 top-1/4 h-64 w-64 rounded-full border border-black/[0.06] sm:h-80 sm:w-80"
+          className="pointer-events-none absolute -right-20 top-1/4 h-64 w-64 rounded-full border border-black/10 sm:h-80 sm:w-80"
         />
-
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-10 top-[32%] h-48 w-48 rounded-full border border-black/[0.06] sm:h-64 sm:w-64"
+          className="pointer-events-none absolute -right-10 top-[32%] h-48 w-48 rounded-full border border-black/10 sm:h-64 sm:w-64"
         />
       </HeroCard>
 
-      {/* Visual feature card */}
+      {/* Reserved atmosphere feature */}
       <HeroCard
         delay={0.12}
-        ariaLabel="The 5th Avenue visual feature"
-        className="group relative min-h-[310px] rounded-[1.75rem] bg-[#292824] p-6 text-white sm:col-span-2 lg:col-span-5 lg:row-span-2 lg:min-h-[510px]"
+        ariaLabel="Reserved visual feature area"
+        className="relative min-h-[310px] overflow-hidden rounded-[1.75rem] bg-[#101010] p-6 text-white sm:col-span-2 lg:col-span-5 lg:row-span-2 lg:min-h-[510px]"
       >
-        <div className="relative flex h-full min-h-[260px] flex-col justify-between overflow-hidden">
-          <div className="relative z-10 flex items-center justify-between">
-            <span className="text-[10px] uppercase tracking-[0.2em] text-white/50">
-              The atmosphere
+        <div className="flex h-full min-h-[260px] flex-col justify-between">
+
+          <div className="flex items-center justify-between">
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/55">
+              The 5th Avenue experience
             </span>
 
-            <Sparkles size={18} className="text-[#FFB703]" />
+            <span className="h-2 w-2 rounded-full bg-[#FFD400]" />
           </div>
 
-          {/* Abstract architectural artwork */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 flex items-center justify-center"
-          >
-            <div className="relative h-[270px] w-[270px] max-w-full">
-              <div className="absolute left-1/2 top-1/2 h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2 rotate-45 border border-white/20 transition-transform duration-700 group-hover:rotate-[55deg]" />
-
-              <div className="absolute left-1/2 top-1/2 h-[62%] w-[62%] -translate-x-1/2 -translate-y-1/2 rotate-45 border border-white/30" />
-
-              <div className="absolute left-1/2 top-1/2 h-[45%] w-[45%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF5A5F] transition-transform duration-700 group-hover:scale-110" />
-
-              <div className="absolute left-1/2 top-1/2 h-[22%] w-[22%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#B8F400]" />
-
-              <span className="absolute left-0 top-1/2 text-[9px] uppercase tracking-[0.2em] text-white/40">
-                05
-              </span>
-
-              <span className="absolute bottom-0 right-0 text-[9px] uppercase tracking-[0.2em] text-white/40">
-                Perspective
-              </span>
+          <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
+            <div className="mb-5 grid h-16 w-16 place-items-center rounded-full border border-white/15">
+              <Clapperboard size={25} className="text-[#FFD400]" />
             </div>
+
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/45">
+              Visual feature
+            </p>
+
+            <h2 className="mt-3 max-w-[320px] text-3xl font-black leading-tight tracking-[-0.055em] sm:text-4xl">
+              YOUR NEXT
+              <br />
+              BIG IDEA.
+            </h2>
+
+            <p className="mt-4 max-w-[260px] text-xs leading-6 text-white/50">
+              This space is reserved for the interactive atmosphere
+              concept we'll develop together.
+            </p>
           </div>
 
-          <div className="relative z-10 mt-auto flex items-end justify-between border-t border-white/15 pt-5">
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.2em] text-white/45">
-                More than a first impression
-              </p>
-
-              <h2 className="mt-2 font-serif text-3xl tracking-tight sm:text-4xl">
-                See things
-                <br />
-                differently.
-              </h2>
-            </div>
-
-            <span className="grid h-11 w-11 place-items-center rounded-full border border-white/20 transition-all duration-300 group-hover:border-[#FFB703] group-hover:bg-[#FFB703] group-hover:text-black">
-              <ArrowUpRight size={19} />
+          <div className="flex items-center justify-between border-t border-white/15 pt-5">
+            <span className="text-[9px] font-semibold uppercase tracking-[0.18em] text-white/40">
+              Creative space / 001
+            </span>
+            <span className="text-[9px] uppercase tracking-[0.18em] text-[#FFD400]">
+              Coming together
             </span>
           </div>
         </div>
       </HeroCard>
 
-      {/* About card */}
+      {/* Watch */}
       <HeroCard
         delay={0.19}
-        className="group min-h-[190px] min-w-[270px] rounded-[1.5rem] bg-[#B8F400] p-6 text-[#171717] transition-colors"
+        className="min-h-[175px] rounded-[1.5rem] bg-[#F4F4F0] p-6 text-[#101010] transition-colors lg:col-span-6"
+      >
+        <Link href="#latest-drops" className="flex h-full flex-col justify-between">
+          <div className="flex items-center justify-between">
+            <span className="text-[10px] font-bold uppercase tracking-[0.18em]">
+              01 / Watch
+            </span>
+            <Play size={19} />
+          </div>
+
+          <div>
+            <h3 className="text-3xl font-black tracking-[-0.06em]">
+              Press play.
+            </h3>
+            <p className="mt-2 text-xs text-black/55">
+              Videos, highlights and campus moments.
+            </p>
+          </div>
+        </Link>
+      </HeroCard>
+
+      {/* Shows */}
+      <HeroCard
+        delay={0.25}
+        className="min-h-[175px] rounded-[1.5rem] bg-white p-6 text-[#101010] transition-colors lg:col-span-6"
+      >
+        <Link href="#shows" className="flex h-full flex-col justify-between">
+          <div className="flex items-center justify-between">
+            <span className="text-[10px] font-bold uppercase tracking-[0.18em]">
+              02 / Shows
+            </span>
+            <Zap size={19} />
+          </div>
+
+          <div>
+            <h3 className="text-3xl font-black tracking-[-0.06em]">
+              Find your show.
+            </h3>
+            <p className="mt-2 text-xs text-black/55">
+              Debates, games, interviews and more.
+            </p>
+          </div>
+        </Link>
+      </HeroCard>
+
+      {/* Participate */}
+      <HeroCard
+        delay={0.31}
+        className="min-h-[175px] rounded-[1.5rem] bg-[#101010] p-6 text-white transition-colors lg:col-span-6"
+      >
+        <Link href="#participate" className="flex h-full flex-col justify-between">
+          <div className="flex items-center justify-between">
+            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/55">
+              03 / Participate
+            </span>
+            <Users size={19} className="text-[#FFD400]" />
+          </div>
+
+          <div>
+            <h3 className="text-3xl font-black tracking-[-0.06em]">
+              Get involved.
+            </h3>
+            <p className="mt-2 text-xs text-white/55">
+              There's room for you here.
+            </p>
+          </div>
+        </Link>
+      </HeroCard>
+
+      {/* Conversations */}
+      <HeroCard
+        delay={0.37}
+        className="min-h-[175px] rounded-[1.5rem] bg-[#FFD400] p-6 text-[#101010] transition-colors lg:col-span-6"
       >
         <Link href="#about" className="flex h-full flex-col justify-between">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.18em]">
-              01 / About
+            <span className="text-[10px] font-bold uppercase tracking-[0.18em]">
+              04 / About
             </span>
-            <ArrowUpRight size={19} />
+            <MessageCircle size={19} />
           </div>
 
           <div>
-            <h3 className="font-serif text-3xl tracking-tight">
-              Our story.
+            <h3 className="text-3xl font-black tracking-[-0.06em]">
+              What's the story?
             </h3>
             <p className="mt-2 text-xs text-black/60">
-              The thinking behind the name.
-            </p>
-          </div>
-        </Link>
-      </HeroCard>
-
-      {/* Highlights card */}
-      <HeroCard
-        delay={0.25}
-        className="group min-h-[190px] min-w-[270px] rounded-[1.5rem] bg-[#3A86FF] p-6 text-white"
-      >
-        <Link
-          href="#highlights"
-          className="flex h-full flex-col justify-between"
-        >
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.18em]">
-              02 / Highlights
-            </span>
-            <ArrowUpRight size={19} />
-          </div>
-
-          <div>
-            <h3 className="font-serif text-3xl tracking-tight">
-              The details.
-            </h3>
-            <p className="mt-2 text-xs text-white/75">
-              Explore what makes us distinct.
-            </p>
-          </div>
-        </Link>
-      </HeroCard>
-
-      {/* Services card */}
-      <HeroCard
-        delay={0.31}
-        className="group min-h-[190px] min-w-[270px] rounded-[1.5rem] bg-[#8338EC] p-6 text-white"
-      >
-        <Link
-          href="#highlights"
-          className="flex h-full flex-col justify-between"
-        >
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.18em]">
-              03 / Explore
-            </span>
-            <ArrowUpRight size={19} />
-          </div>
-
-          <div>
-            <h3 className="font-serif text-3xl tracking-tight">
-              What we do.
-            </h3>
-            <p className="mt-2 text-xs text-white/75">
-              Discover the experience.
-            </p>
-          </div>
-        </Link>
-      </HeroCard>
-
-      {/* Contact card */}
-      <HeroCard
-        delay={0.37}
-        className="group min-h-[190px] min-w-[270px] rounded-[1.5rem] bg-[#FFB703] p-6 text-[#171717]"
-      >
-        <Link
-          href="#contact"
-          className="flex h-full flex-col justify-between"
-        >
-          <div className="flex items-center justify-between">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.18em]">
-              04 / Contact
-            </span>
-            <ArrowUpRight size={19} />
-          </div>
-
-          <div>
-            <h3 className="font-serif text-3xl tracking-tight">
-              Your move.
-            </h3>
-            <p className="mt-2 text-xs text-black/60">
-              Let's start a conversation.
+              Get to know the people behind the platform.
             </p>
           </div>
         </Link>

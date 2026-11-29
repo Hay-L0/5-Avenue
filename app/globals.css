@@ -5,26 +5,25 @@
    THE 5TH AVENUE — GLOBAL DESIGN SYSTEM
    ========================================================= */
 
+
 :root {
-  /* Existing website colours */
-  --ink: #171717;
-  --muted: #77736d;
-  --paper: #f7f5f0;
-  --surface: #fffefa;
-  --accent: #b58b52;
-  --line: rgba(23, 23, 23, 0.13);
+  /* 5th Avenue — official brand palette */
+  --ink: #101010;
+  --muted: #666666;
+  --paper: #ffffff;
+  --surface: #f4f4f0;
+  --accent: #ffd400;
+  --line: rgba(16, 16, 16, 0.14);
 
-  /* Colour bar navigation palette */
-  --nav-ink: #171717;
-  --nav-coral: #ff5a5f;
-  --nav-blue: #3a86ff;
-  --nav-lime: #b8f400;
-  --nav-violet: #8338ec;
-  --nav-amber: #ffb703;
+  /* Navigation palette */
+  --nav-ink: #101010;
+  --nav-yellow: #ffd400;
+  --nav-white: #ffffff;
 
-  /* Navigation animation */
+  /* Existing navigation animation */
   --nav-motion: 450ms cubic-bezier(.77, 0, .175, 1);
 }
+
 
 /* =========================================================
    RESET & BASE STYLES

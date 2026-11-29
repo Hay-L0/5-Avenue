@@ -1,17 +1,56 @@
+
+import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+
 export function IntroSection() {
   return (
-    <section className="intro-section" id="about">
-      <div className="section-shell intro-grid">
+    <section
+      className="bg-[#F4F4F0] px-5 py-24 sm:px-8 lg:py-32"
+      id="about"
+    >
+      <div className="mx-auto grid max-w-[1180px] gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
+
         <div>
-          <span className="eyebrow">The 5th Avenue</span>
-          <h2 className="section-heading">A space for your next chapter.</h2>
+          <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-black/45">
+            More than just content / 001
+          </span>
+
+          <h2 className="mt-5 max-w-md text-5xl font-black leading-[0.95] tracking-[-0.075em] sm:text-6xl">
+            THIS IS
+            <br />
+            OUR
+            <br />
+            <span className="text-[#B59A00]">CAMPUS.</span>
+          </h2>
         </div>
-        <div className="intro-aside">
-          <p>
-            Use this section to introduce the business, its story, and what makes
-            the experience distinctive. The content is intentionally editable until
-            the current website&apos;s exact messaging has been documented.
-          </p>
+
+        <div className="flex flex-col justify-between gap-8">
+          <div>
+            <p className="max-w-[650px] text-xl font-semibold leading-relaxed tracking-tight sm:text-2xl">
+              5th Avenue is a digital media and entertainment brand
+              bringing creativity, conversations and fun to the
+              Bells University community.
+            </p>
+
+            <p className="mt-6 max-w-[580px] text-sm leading-8 text-black/60">
+              We create opportunities for students to express themselves,
+              share their opinions, discover new personalities and enjoy
+              the moments that make campus life memorable. From debates
+              and interviews to games, challenges and comedy, this is a
+              space where campus stories can take centre stage.
+            </p>
+          </div>
+
+          <Link
+            href="#participate"
+            className="group inline-flex w-fit items-center gap-3 border-b border-black pb-3 text-xs font-bold uppercase tracking-[0.15em]"
+          >
+            Be part of the story
+            <ArrowUpRight
+              size={17}
+              className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
+            />
+          </Link>
         </div>
       </div>
     </section>

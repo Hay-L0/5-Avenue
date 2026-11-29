@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -12,72 +11,117 @@ const navigation = [
     key: "home",
     label: "Home",
     number: "01",
-    color: "#FF5A5F",
-    foreground: "#171717",
-    eyebrow: "Welcome to The 5th Avenue",
-    heading: "A different point of view.",
-    description: "Start at the beginning and discover what makes this place distinct.",
+    color: "#FFD400",
+    foreground: "#101010",
+    eyebrow: "Welcome to 5th Avenue",
+    heading: "Campus culture. Unfiltered.",
+    description:
+      "Your starting point for the conversations, people and entertainment shaping the Bells University experience.",
     links: [
-      { label: "Back to the beginning", description: "Return to the homepage.", href: "/" },
-      { label: "Get to know us", description: "A little more about The 5th Avenue.", href: "#about" }
-    ]
+      {
+        label: "Back to the homepage",
+        description: "Explore the latest from 5th Avenue.",
+        href: "/#home",
+      },
+      {
+        label: "Latest drops",
+        description: "See what's new across our content.",
+        href: "/#latest-drops",
+      },
+    ],
   },
   {
-    key: "work",
-    label: "Work",
+    key: "watch",
+    label: "Watch",
     number: "02",
-    color: "#3A86FF",
-    foreground: "#FFFFFF",
-    eyebrow: "Selected highlights",
-    heading: "Ideas, made tangible.",
-    description: "Explore the details, experiences and things taking shape at The 5th Avenue.",
+    color: "#FFFFFF",
+    foreground: "#101010",
+    eyebrow: "Watch the latest",
+    heading: "Press play. Join the conversation.",
+    description:
+      "Catch our videos, social highlights and moments from around the campus community.",
     links: [
-      { label: "Explore the highlights", description: "Take a closer look at what we do.", href: "#highlights" },
-      { label: "See our approach", description: "Discover the thinking behind the experience.", href: "#about" }
-    ]
+      {
+        label: "Latest videos",
+        description: "Explore the newest 5th Avenue productions.",
+        href: "/#latest-drops",
+      },
+      {
+        label: "Social highlights",
+        description: "Find our content across social platforms.",
+        href: "/#socials",
+      },
+    ],
+  },
+  {
+    key: "shows",
+    label: "Shows",
+    number: "03",
+    color: "#FFD400",
+    foreground: "#101010",
+    eyebrow: "Find your kind of entertainment",
+    heading: "Different shows. One campus.",
+    description:
+      "From debates and interviews to game shows, challenges and comedy, there's always something to get into.",
+    links: [
+      {
+        label: "Debates & interviews",
+        description: "Opinions, questions and real conversations.",
+        href: "/#shows",
+      },
+      {
+        label: "Games, challenges & comedy",
+        description: "The fun side of campus life.",
+        href: "/#shows",
+      },
+    ],
+  },
+  {
+    key: "participate",
+    label: "Participate",
+    number: "04",
+    color: "#FFFFFF",
+    foreground: "#101010",
+    eyebrow: "This is your platform too",
+    heading: "Don't just watch. Be part of it.",
+    description:
+      "Bring your personality, ideas and opinions. Find out how to take part in a 5th Avenue production.",
+    links: [
+      {
+        label: "Join a production",
+        description: "Put yourself forward to be featured.",
+        href: "/#participate",
+      },
+      {
+        label: "Suggest an idea",
+        description: "Share a topic, game or challenge.",
+        href: "/#participate",
+      },
+    ],
   },
   {
     key: "about",
     label: "About",
-    number: "03",
-    color: "#B8F400",
-    foreground: "#171717",
-    eyebrow: "The story so far",
-    heading: "More than a destination.",
-    description: "Get to know the thinking and intention behind The 5th Avenue.",
-    links: [
-      { label: "Our story", description: "The people and ideas behind the name.", href: "#about" },
-      { label: "What sets us apart", description: "A closer look at the details.", href: "#highlights" }
-    ]
-  },
-  {
-    key: "services",
-    label: "Services",
-    number: "04",
-    color: "#8338EC",
-    foreground: "#FFFFFF",
-    eyebrow: "What we can do together",
-    heading: "Let's make it happen.",
-    description: "Have something in mind? Start a conversation and tell us what you need.",
-    links: [
-      { label: "Explore the experience", description: "See the highlights of The 5th Avenue.", href: "#highlights" },
-      { label: "Discuss your needs", description: "Tell us what you're looking for.", href: "#contact" }
-    ]
-  },
-  {
-    key: "contact",
-    label: "Contact",
     number: "05",
-    color: "#FFB703",
-    foreground: "#171717",
-    eyebrow: "Your move",
-    heading: "Good things start here.",
-    description: "Have a question, an idea or simply want to say hello? We're listening.",
+    color: "#FFD400",
+    foreground: "#101010",
+    eyebrow: "Get to know the brand",
+    heading: "Made for the Bells community.",
+    description:
+      "5th Avenue is a digital media and entertainment brand creating room for creativity, conversations and fun.",
     links: [
-      { label: "Start a conversation", description: "Find your way to our contact section.", href: "#contact" },
-      { label: "Back to the homepage", description: "Take another look around.", href: "/" }
-    ]
-  }
+      {
+        label: "Our story",
+        description: "Learn what 5th Avenue is all about.",
+        href: "/#about",
+      },
+      {
+        label: "Contact & enquiries",
+        description: "Get in touch with the team.",
+        href: "/#contact",
+      },
+    ],
+  },
 ] as const;
 
 type MenuKey = (typeof navigation)[number]["key"];
@@ -85,7 +129,7 @@ type MenuKey = (typeof navigation)[number]["key"];
 export function Header() {
   const headerRef = useRef<HTMLElement>(null);
   const [activeMenu, setActiveMenu] = useState<MenuKey | null>(null);
-  const [previousColor, setPreviousColor] = useState("#171717");
+  const [previousColor, setPreviousColor] = useState("#101010");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileActive, setMobileActive] = useState<MenuKey | null>(null);
 
@@ -93,7 +137,7 @@ export function Header() {
     setActiveMenu((current) => {
       if (current === key) return current;
       const previous = navigation.find((item) => item.key === current);
-      setPreviousColor(previous?.color ?? "#171717");
+      setPreviousColor(previous?.color ?? "#101010");
       return key;
     });
   };
@@ -198,11 +242,13 @@ export function Header() {
           key={activeItem.key}
           id="color-nav-panel"
           className="color-nav__panel"
-          style={{
-            "--panel-color": activeItem.color,
-            "--panel-foreground": activeItem.foreground,
-            "--panel-previous": previousColor
-          } as CSSProperties}
+          style={
+            {
+              "--panel-color": activeItem.color,
+              "--panel-foreground": activeItem.foreground,
+              "--panel-previous": previousColor,
+            } as CSSProperties
+          }
         >
           <div className="color-nav__panel-inner">
             <div className="color-nav__panel-copy">
@@ -224,7 +270,11 @@ export function Header() {
                     <strong>{link.label}</strong>
                     <small>{link.description}</small>
                   </span>
-                  <ArrowUpRight size={21} strokeWidth={1.7} aria-hidden="true" />
+                  <ArrowUpRight
+                    size={21}
+                    strokeWidth={1.7}
+                    aria-hidden="true"
+                  />
                 </Link>
               ))}
             </div>
@@ -248,10 +298,12 @@ export function Header() {
               <section
                 key={item.key}
                 className={`color-nav__mobile-band${isExpanded ? " is-expanded" : ""}`}
-                style={{
-                  "--item-color": item.color,
-                  "--item-foreground": item.foreground
-                } as CSSProperties}
+                style={
+                  {
+                    "--item-color": item.color,
+                    "--item-foreground": item.foreground,
+                  } as CSSProperties
+                }
               >
                 <button
                   type="button"
@@ -260,11 +312,13 @@ export function Header() {
                   aria-controls={`mobile-links-${item.key}`}
                   onClick={() =>
                     setMobileActive((current) =>
-                      current === item.key ? null : item.key
+                      current === item.key ? null : item.key,
                     )
                   }
                 >
-                  <span className="color-nav__mobile-number">{item.number}</span>
+                  <span className="color-nav__mobile-number">
+                    {item.number}
+                  </span>
                   <span>{item.label}</span>
                   <span className="color-nav__mobile-symbol" aria-hidden="true">
                     {isExpanded ? "−" : "+"}
