@@ -1,12 +1,7 @@
 
 "use client";
 
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 const words = ["CAMPUS.", "CULTURE.", "UNFILTERED."];
 
@@ -15,18 +10,24 @@ function TextLine({
 }: {
   reverse?: boolean;
 }) {
-  const { scrollY } = useScroll();
   const shouldReduceMotion = useReducedMotion();
-
-  const x = useTransform(
-    scrollY,
-    (latest) => latest * (reverse ? 0.16 : -0.22),
-  );
 
   return (
     <motion.div
-      style={shouldReduceMotion ? undefined : { x }}
-      className="flex w-max items-center gap-6 whitespace-nowrap py-2 md:gap-10"
+      animate={
+        shouldReduceMotion
+          ? { x: 0 }
+          : {
+              x: reverse ? ["-25%", "0%"] : ["0%", "-25%"],
+            }
+      }
+      transition={{
+        duration: reverse ? 36 : 30,
+        ease: "linear",
+        repeat: Infinity,
+        repeatType: "loop",
+      }}
+      className="flex w-max items-center gap-6 whitespace-nowrap py-1 md:gap-10"
     >
       {[0, 1, 2, 3].map((copy) => (
         <div
@@ -51,10 +52,6 @@ function TextLine({
               {word}
             </span>
           ))}
-
-          <span className="text-4xl font-black md:text-6xl" aria-hidden="true">
-            ✳
-          </span>
         </div>
       ))}
     </motion.div>
@@ -64,25 +61,12 @@ function TextLine({
 export function TextScrollSection() {
   return (
     <section
-      className="flex min-h-svh flex-col justify-center overflow-hidden bg-[#FFD400] py-16"
+      className="flex flex-col justify-center overflow-hidden bg-[#FFD400] py-10 md:py-14"
       aria-label="Campus. Culture. Unfiltered."
     >
-      <div className="mb-8 px-6 md:px-12">
-        <p className="text-xs font-bold tracking-[0.25em] text-black/60">
-          THE 5TH AVENUE WAY
-        </p>
-      </div>
-
-      <div className="flex flex-col gap-3 overflow-hidden">
+      <div className="flex flex-col gap-2 overflow-hidden">
         <TextLine />
         <TextLine reverse />
-      </div>
-
-      <div className="mt-8 px-6 md:px-12">
-        <p className="max-w-md text-sm font-medium leading-7 text-black/70">
-          A platform for the voices, personalities and moments
-          that make campus culture what it is.
-        </p>
       </div>
     </section>
   );

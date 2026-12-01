@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import {
   ArrowDownRight,
@@ -15,7 +14,6 @@ import { HeroCard } from "./hero-card";
 export function HeroGrid() {
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:gap-4">
-
       {/* Main brand introduction */}
       <HeroCard
         delay={0.05}
@@ -23,7 +21,6 @@ export function HeroGrid() {
         className="group relative min-h-[430px] rounded-[1.75rem] bg-[#FFD400] p-7 text-[#101010] sm:col-span-2 sm:p-10 lg:col-span-7 lg:row-span-2 lg:min-h-[510px]"
       >
         <div className="relative z-10 flex h-full flex-col justify-between">
-
           <div className="flex items-center justify-between gap-4">
             <span className="text-[10px] font-bold uppercase tracking-[0.2em]">
               5th Avenue / Bells University
@@ -48,14 +45,13 @@ export function HeroGrid() {
             </h1>
 
             <p className="mt-7 max-w-[390px] text-sm leading-7 text-black/70 sm:text-base">
-              And we're giving it a platform. Discover the people,
-              opinions, games and stories making campus life
-              entertaining.
+              And we're giving it a platform. Discover the people, opinions,
+              games and stories making campus life entertaining.
             </p>
 
             <Link
               href="#latest-drops"
-              className="mt-8 inline-flex items-center gap-3 rounded-full bg-[#101010] px-6 py-4 text-[11px] font-bold uppercase tracking-[0.14em] text-white transition-all duration-300 hover:bg-white hover:text-black"
+              className="hero-cta mt-8 inline-flex items-center gap-3 rounded-full px-6 py-4 text-[11px] font-bold uppercase tracking-[0.14em]"
             >
               Explore 5th Avenue
               <ArrowUpRight size={17} />
@@ -91,7 +87,6 @@ export function HeroGrid() {
         className="relative min-h-[310px] overflow-hidden rounded-[1.75rem] bg-[#101010] p-6 text-white sm:col-span-2 lg:col-span-5 lg:row-span-2 lg:min-h-[510px]"
       >
         <div className="flex h-full min-h-[260px] flex-col justify-between">
-
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/55">
               The 5th Avenue experience
@@ -116,8 +111,8 @@ export function HeroGrid() {
             </h2>
 
             <p className="mt-4 max-w-[260px] text-xs leading-6 text-white/50">
-              This space is reserved for the interactive atmosphere
-              concept we'll develop together.
+              This space is reserved for the interactive atmosphere concept
+              we'll develop together.
             </p>
           </div>
 
@@ -137,7 +132,10 @@ export function HeroGrid() {
         delay={0.19}
         className="min-h-[175px] rounded-[1.5rem] bg-[#F4F4F0] p-6 text-[#101010] transition-colors lg:col-span-6"
       >
-        <Link href="#latest-drops" className="flex h-full flex-col justify-between">
+        <Link
+          href="#latest-drops"
+          className="flex h-full flex-col justify-between"
+        >
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase tracking-[0.18em]">
               01 / Watch
@@ -185,7 +183,10 @@ export function HeroGrid() {
         delay={0.31}
         className="min-h-[175px] rounded-[1.5rem] bg-[#101010] p-6 text-white transition-colors lg:col-span-6"
       >
-        <Link href="#participate" className="flex h-full flex-col justify-between">
+        <Link
+          href="#participate"
+          className="flex h-full flex-col justify-between"
+        >
           <div className="flex items-center justify-between">
             <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/55">
               03 / Participate

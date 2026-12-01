@@ -935,3 +935,28 @@ button {
     transition-duration: .01ms !important;
   }
 }
+
+/* =========================================================
+   HERO CTA — HOVER INTERACTION
+   ========================================================= */
+
+.hero-cta {
+  background-color: #ffffff;
+  color: #101010;
+  border: 1px solid #ffffff;
+  transition:
+    background-color 300ms ease,
+    color 300ms ease,
+    border-color 300ms ease;
+}
+
+.hero-cta:hover {
+  background-color: #101010;
+  color: #ffffff;
+  border-color: #101010;
+}
+
+.hero-cta:focus-visible {
+  outline: 2px solid #ffd400;
+  outline-offset: 4px;
+}
