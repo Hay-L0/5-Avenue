@@ -1,15 +1,11 @@
 
 import {
-  ArrowUpRight,
-  Camera,
   Gamepad2,
   Laugh,
   MessageSquare,
   Mic2,
 } from "lucide-react";
-import Link from "next/link";
 import ExpandableBentoGrid from "../ui/expandable-bento-grid";
-
 
 const highlights = [
   {
@@ -144,23 +140,6 @@ export function HighlightsSection() {
         </div>
 
         <ExpandableBentoGrid items={highlights} />
-
-        <div className="mt-8 flex flex-col gap-4 border-t border-black/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-black/45">
-            Explore the different sides of The 5th Avenue.
-          </p>
-
-          <Link
-            href="#latest-drops"
-            className="group inline-flex w-fit items-center gap-2 text-xs font-bold uppercase tracking-wider transition-colors hover:text-black/50"
-          >
-            Explore our content
-            <ArrowUpRight
-              size={15}
-              className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
-            />
-          </Link>
-        </div>
       </div>
     </section>
   );

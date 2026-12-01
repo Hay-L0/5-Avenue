@@ -12,7 +12,6 @@ export default function HomePage() {
       <IntroSection />
       <TextScrollSection />
       <HighlightsSection />
-      <Footer />
     </main>
   );
 }

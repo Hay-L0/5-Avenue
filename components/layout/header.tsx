@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
@@ -201,17 +202,14 @@ export function Header() {
             setMobileOpen(false);
           }}
         >
-          <span>
-            <ScrambleText trigger="hover" duration={550}>
-              {siteConfig.name}
-            </ScrambleText>
-          </span>
-
-          <small>
-            <ScrambleText trigger="hover" duration={450}>
-              {siteConfig.tagline}
-            </ScrambleText>
-          </small>
+          <Image
+            src="/5th-av.png"
+            alt="The 5th Avenue logo"
+            width={48}
+            height={48}
+            priority
+            className="color-nav__brand-logo object-contain"
+          />
         </Link>
 
         {/* Desktop navigation */}

@@ -11,6 +11,8 @@ import {
 
 import { HeroCard } from "./hero-card";
 
+import Image from "next/image";
+
 export function HeroGrid() {
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:gap-4">
@@ -96,8 +98,14 @@ export function HeroGrid() {
           </div>
 
           <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
-            <div className="mb-5 grid h-16 w-16 place-items-center rounded-full border border-white/15">
-              <Clapperboard size={25} className="text-[#FFD400]" />
+            <div className="relative mb-5 h-25 w-25 overflow-hidden rounded-full border border-white/15 bg-white">
+              <Image
+                src="/5th-av.png"
+                alt="The 5th Avenue logo"
+                fill
+                sizes="164px"
+                className="object-contain"
+              />
             </div>
 
             <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-white/45">
