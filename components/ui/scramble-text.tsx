@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -7,6 +6,8 @@ import {
   useState,
   type ElementType,
   type HTMLAttributes,
+  type MouseEvent,
+  type FocusEvent,
 } from "react";
 import {
   motion,
@@ -27,14 +28,15 @@ type ScrambleTextProps = {
   className?: string;
 } & Omit<HTMLAttributes<HTMLElement>, "children">;
 
-const DEFAULT_CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!<>-_/";
+const DEFAULT_CHARACTERS =
+  "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!<>-_/";
 
 export function ScrambleText({
   children,
   as: Component = "span",
   trigger = "hover",
-  duration = 850,
-  speed = 25,
+  duration = 650,
+  speed = 28,
   characters = DEFAULT_CHARACTERS,
   className,
   ...props
@@ -44,15 +46,13 @@ export function ScrambleText({
   const [replayKey, setReplayKey] = useState(0);
 
   const displayText = useMotionValue(children);
+
   const isInView = useInView(elementRef, {
     once: true,
     amount: 0.4,
   });
 
   const shouldReduceMotion = useReducedMotion();
-
-  const letters = Array.from(children);
-  const characterPool = Array.from(characters);
 
   const shouldAnimate =
     trigger === "mount" ||
@@ -61,6 +61,7 @@ export function ScrambleText({
 
   useEffect(() => {
     if (!shouldAnimate) {
+      displayText.set(children);
       return;
     }
 
@@ -69,16 +70,24 @@ export function ScrambleText({
       return;
     }
 
+    const letters = Array.from(children);
+    const characterPool = Array.from(characters);
+
     let resolved = 0;
 
     const totalSteps = Math.max(1, Math.ceil(duration / speed));
-    const revealPerStep = Math.max(1, Math.ceil(letters.length / totalSteps));
+    const revealPerStep = Math.max(
+      1,
+      Math.ceil(letters.length / totalSteps),
+    );
 
     const randomCharacter = () =>
-      characterPool[Math.floor(Math.random() * characterPool.length)] ?? "X";
+      characterPool[
+        Math.floor(Math.random() * characterPool.length)
+      ] ?? "X";
 
-    const scramble = () => {
-      return letters
+    const scramble = () =>
+      letters
         .map((character, index) => {
           if (/\s/.test(character) || index < resolved) {
             return character;
@@ -87,12 +96,14 @@ export function ScrambleText({
           return randomCharacter();
         })
         .join("");
-    };
 
     displayText.set(scramble());
 
     const interval = window.setInterval(() => {
-      resolved = Math.min(letters.length, resolved + revealPerStep);
+      resolved = Math.min(
+        letters.length,
+        resolved + revealPerStep,
+      );
 
       if (resolved >= letters.length) {
         displayText.set(children);
@@ -111,39 +122,57 @@ export function ScrambleText({
     duration,
     speed,
     replayKey,
+    characters,
     displayText,
-    letters.length,
-    characterPool.length,
   ]);
 
   const replay = () => {
-    if (trigger === "hover" || trigger === "focus") {
-      setReplayKey((current) => current + 1);
+    setIsActive(true);
+    setReplayKey((current) => current + 1);
+  };
+
+  const handleMouseEnter = (event: MouseEvent<HTMLElement>) => {
+    props.onMouseEnter?.(event);
+
+    if (trigger === "hover") {
+      replay();
+    }
+  };
+
+  const handleMouseLeave = (event: MouseEvent<HTMLElement>) => {
+    props.onMouseLeave?.(event);
+
+    if (trigger === "hover") {
+      setIsActive(false);
+    }
+  };
+
+  const handleFocus = (event: FocusEvent<HTMLElement>) => {
+    props.onFocus?.(event);
+
+    if (trigger === "focus" || trigger === "hover") {
+      replay();
+    }
+  };
+
+  const handleBlur = (event: FocusEvent<HTMLElement>) => {
+    props.onBlur?.(event);
+
+    if (trigger === "focus" || trigger === "hover") {
+      setIsActive(false);
     }
   };
 
   return (
     <Component
+      {...props}
       ref={elementRef}
       className={className}
       aria-label={children}
-      tabIndex={trigger === "focus" ? 0 : props.tabIndex}
-      onMouseEnter={trigger === "hover" ? replay : props.onMouseEnter}
-      onMouseLeave={trigger === "hover" ? () => setIsActive(false) : props.onMouseLeave}
-      onFocus={
-        trigger === "focus" || trigger === "hover"
-          ? () => {
-              setIsActive(true);
-              replay();
-            }
-          : props.onFocus
-      }
-      onBlur={
-        trigger === "focus" || trigger === "hover"
-          ? () => setIsActive(false)
-          : props.onBlur
-      }
-      {...props}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      onFocus={handleFocus}
+      onBlur={handleBlur}
     >
       <motion.span aria-hidden="true">
         {displayText}

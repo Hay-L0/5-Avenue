@@ -1,11 +1,12 @@
 
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 
 const navigation = [
   { label: "Home", href: "#top" },
   { label: "About", href: "#about" },
-  { label: "Highlights", href: "#highlights" },
+  { label: "Highlights", href: "#shows" },
 ];
 
 const platforms = [
@@ -19,14 +20,19 @@ const platforms = [
 
 export function Footer() {
   return (
-    <footer className="flex min-h-svh flex-col justify-between bg-[#101010] px-6 py-12 text-white md:px-12 md:py-16 lg:px-20">
+    <footer
+      id="contact"
+      className="group/footer flex min-h-svh scroll-mt-20 flex-col justify-between bg-[#101010] px-6 py-12 text-white md:px-12 md:py-16 lg:px-20"
+    >
       <div className="flex items-center justify-between">
         <Link
           href="#top"
-          className="text-xl font-black uppercase tracking-[-0.06em]"
+          className="group/brand text-xl font-black uppercase tracking-[-0.06em]"
         >
           {siteConfig.shortName}
-          <span className="text-[#FFD400]">.</span>
+          <span className="text-[#FFD400] transition-colors duration-300 group-hover/brand:text-white">
+            .
+          </span>
         </Link>
 
         <span className="text-[10px] font-bold tracking-[0.2em] text-white/40">
@@ -45,15 +51,20 @@ export function Footer() {
             <br />
             DOESN&apos;T
             <br />
-            <span className="text-[#FFD400]">END HERE.</span>
+            <span className="inline-block text-[#FFD400] transition-transform duration-500 ease-out group-hover/footer:translate-x-2">
+              END HERE.
+            </span>
           </h2>
 
           <a
             href={siteConfig.contactPhoneHref}
-            className="mt-10 inline-flex items-center gap-5 border border-[#FFD400] px-6 py-4 text-xs font-black uppercase tracking-widest text-[#FFD400] transition-colors duration-300 hover:bg-[#FFD400] hover:text-[#101010]"
+            className="group/contact mt-10 inline-flex items-center gap-5 border border-[#FFD400] bg-transparent px-6 py-4 text-xs font-black uppercase tracking-widest text-[#FFD400] transition-all duration-300 hover:-translate-y-1 hover:bg-[#FFD400] hover:text-[#101010] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFD400] active:translate-y-0"
           >
             TALK TO THE TEAM
-            <span aria-hidden="true">↗</span>
+            <ArrowUpRight
+              size={17}
+              className="transition-transform duration-300 group-hover/contact:-translate-y-1 group-hover/contact:translate-x-1"
+            />
           </a>
         </div>
 
@@ -66,12 +77,16 @@ export function Footer() {
             <ul className="space-y-4">
               {navigation.map((item) => (
                 <li key={item.label}>
-                  <a
+                  <Link
                     href={item.href}
-                    className="text-sm font-semibold transition-colors hover:text-[#FFD400]"
+                    className="group/nav relative inline-flex items-center gap-2 text-sm font-semibold text-white/70 transition-colors duration-300 hover:text-[#FFD400] focus-visible:text-[#FFD400] focus-visible:outline-none"
                   >
                     {item.label}
-                  </a>
+                    <ArrowUpRight
+                      size={13}
+                      className="opacity-0 transition-all duration-300 group-hover/nav:-translate-y-0.5 group-hover/nav:translate-x-0.5 group-hover/nav:opacity-100"
+                    />
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -83,12 +98,17 @@ export function Footer() {
             </p>
 
             <ul className="space-y-4">
-              {platforms.map((platform) => (
+              {platforms.map((platform, index) => (
                 <li
                   key={platform}
-                  className="text-sm font-semibold text-white/55"
+                  className="group/platform flex w-fit items-center gap-2 text-sm font-semibold text-white/45 transition-all duration-300 hover:translate-x-1 hover:text-[#FFD400]"
+                  style={{ transitionDelay: `${index * 15}ms` }}
                 >
                   {platform}
+                  <span
+                    aria-hidden="true"
+                    className="h-px w-0 bg-[#FFD400] transition-all duration-300 group-hover/platform:w-5"
+                  />
                 </li>
               ))}
             </ul>

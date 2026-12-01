@@ -5,11 +5,10 @@ import Link from "next/link";
 export function IntroSection() {
   return (
     <section
-      className="bg-[#F4F4F0] px-5 py-24 sm:px-8 lg:py-32"
+      className="group/intro bg-[#F4F4F0] px-5 py-24 sm:px-8 lg:py-32"
       id="about"
     >
       <div className="mx-auto grid max-w-[1180px] gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
-
         <div>
           <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-black/45">
             More than just content / 001
@@ -20,7 +19,9 @@ export function IntroSection() {
             <br />
             OUR
             <br />
-            <span className="text-[#B59A00]">CAMPUS.</span>
+            <span className="inline-block text-[#B59A00] transition-transform duration-500 ease-out group-hover/intro:translate-x-2">
+              CAMPUS.
+            </span>
           </h2>
         </div>
 
@@ -42,13 +43,17 @@ export function IntroSection() {
           </div>
 
           <Link
-            href="#participate"
-            className="group inline-flex w-fit items-center gap-3 border-b border-black pb-3 text-xs font-bold uppercase tracking-[0.15em]"
+            href="#contact"
+            className="group/link relative inline-flex w-fit items-center gap-3 pb-3 text-xs font-bold uppercase tracking-[0.15em] text-[#101010] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B59A00]"
           >
             Be part of the story
+
+            <span className="absolute bottom-0 left-0 h-px w-full origin-left bg-black/25 transition-transform duration-300 group-hover/link:scale-x-0" />
+            <span className="absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 bg-[#B59A00] transition-transform duration-500 ease-out group-hover/link:scale-x-100" />
+
             <ArrowUpRight
               size={17}
-              className="transition-transform group-hover:-translate-y-1 group-hover:translate-x-1"
+              className="transition-transform duration-300 group-hover/link:-translate-y-1 group-hover/link:translate-x-1"
             />
           </Link>
         </div>

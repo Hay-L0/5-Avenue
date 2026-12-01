@@ -102,8 +102,9 @@ button {
   line-height: 1.8;
 }
 
+
 /* =========================================================
-   BUTTONS
+   BUTTONS — CONSISTENT INTERACTION STATES
    ========================================================= */
 
 .button {
@@ -114,40 +115,66 @@ button {
   gap: 10px;
   padding: 0 22px;
   border: 1px solid var(--ink);
+  font: inherit;
   font-size: .75rem;
   font-weight: 700;
   letter-spacing: .12em;
   text-transform: uppercase;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition:
-    background .2s ease,
-    color .2s ease,
-    transform .2s ease;
+    background-color .25s ease,
+    color .25s ease,
+    border-color .25s ease,
+    transform .25s ease;
 }
 
 .button:hover {
   transform: translateY(-2px);
 }
 
-.button-dark {
-  background: var(--ink);
-  color: white;
-}
-
-.button-dark:hover {
+.button:active {
+  transform: translateY(0) scale(.98);
   background: var(--accent);
+  color: var(--ink);
   border-color: var(--accent);
 }
 
-.button-light {
-  background: transparent;
-  color: white;
-  border-color: rgba(255,255,255,.65);
+.button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
-.button-light:hover {
-  background: white;
-  color: var(--ink);
+/* Dark button */
+.button-dark {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
 }
+
+.button-dark:hover,
+.button-dark:focus-visible,
+.button-dark:active {
+  background: var(--accent);
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+/* Light / outlined button */
+.button-light {
+  background: transparent;
+  color: var(--paper);
+  border-color: rgba(255, 255, 255, .65);
+}
+
+.button-light:hover,
+.button-light:focus-visible,
+.button-light:active {
+  background: var(--accent);
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
 
 /* =========================================================
    HEADER — SHARED BASE
@@ -964,4 +991,37 @@ button {
 .hero-cta:focus-visible {
   outline: 2px solid #ffd400;
   outline-offset: 4px;
+}
+
+/* =========================================================
+   SECTION NAVIGATION OFFSET
+   ========================================================= */
+
+[id] {
+  scroll-margin-top: 80px;
+}
+
+/* =========================================================
+   SUBTLE INTERACTION POLISH
+   ========================================================= */
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

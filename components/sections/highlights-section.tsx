@@ -1,4 +1,3 @@
-
 import {
   Gamepad2,
   Laugh,
@@ -6,6 +5,8 @@ import {
   Mic2,
 } from "lucide-react";
 import ExpandableBentoGrid from "../ui/expandable-bento-grid";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import { ScrambleText } from "@/components/ui/scramble-text";
 
 const highlights = [
   {
@@ -15,8 +16,7 @@ const highlights = [
     description:
       "The conversations happening around campus deserve a platform. Explore discussions, contrasting opinions and the perspectives that make our community interesting.",
     icon: <MessageSquare strokeWidth={1.2} />,
-    className:
-      "bg-[#FFD400] text-[#101010] hover:bg-[#f0c900]",
+    className: "bg-[#FFD400] text-[#101010] hover:bg-[#f0c900]",
     content: (
       <div className="space-y-5">
         <div className="border-t border-white/10 pt-5">
@@ -39,8 +39,7 @@ const highlights = [
     description:
       "Every student has a story, a perspective or something worth sharing. We bring those voices forward through conversations with interesting people across Bells University.",
     icon: <Mic2 strokeWidth={1.2} />,
-    className:
-      "bg-[#101010] text-white hover:bg-[#202020]",
+    className: "bg-[#101010] text-white hover:bg-[#202020]",
     content: (
       <div className="space-y-5">
         <div className="border-t border-white/10 pt-5">
@@ -63,8 +62,7 @@ const highlights = [
     description:
       "From spontaneous challenges to competitive games, this is where students get involved, have fun and create the moments everyone ends up talking about.",
     icon: <Gamepad2 strokeWidth={1.2} />,
-    className:
-      "bg-[#F4F4F0] text-[#101010] hover:bg-[#e9e9e3]",
+    className: "bg-[#F4F4F0] text-[#101010] hover:bg-[#e9e9e3]",
     content: (
       <div className="space-y-5">
         <div className="border-t border-white/10 pt-5">
@@ -87,8 +85,7 @@ const highlights = [
     description:
       "The funny moments, unexpected situations and personalities that make university life memorable. A space for entertainment, humour and good energy.",
     icon: <Laugh strokeWidth={1.2} />,
-    className:
-      "bg-[#FFFFFF] text-[#101010] hover:bg-[#f4f4f0]",
+    className: "bg-[#FFFFFF] text-[#101010] hover:bg-[#f4f4f0]",
     content: (
       <div className="space-y-5">
         <div className="border-t border-white/10 pt-5">
@@ -115,31 +112,41 @@ export function HighlightsSection() {
     >
       <div className="mx-auto max-w-[1440px]">
         <div className="mb-10 flex flex-col justify-between gap-6 sm:mb-14 sm:flex-row sm:items-end">
-          <div>
-            <div className="mb-4 flex items-center gap-3">
-              <span className="h-[3px] w-8 bg-[#FFD400]" />
-              <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-black/50">
-                What we do
-              </span>
+          <ScrollReveal variant="left">
+            <div>
+              <div className="mb-4 flex items-center gap-3">
+                <span className="h-[3px] w-8 bg-[#FFD400]" />
+                <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-black/50">
+                  <ScrambleText trigger="inView" duration={500}>
+                    What we do
+                  </ScrambleText>
+                </span>
+              </div>
+
+              <h2
+                id="highlights-heading"
+                className="max-w-2xl text-4xl font-black tracking-[-0.06em] sm:text-5xl lg:text-6xl"
+              >
+                More than content.
+                <br />
+                <span className="text-black/35">
+                  It&apos;s campus culture.
+                </span>
+              </h2>
             </div>
+          </ScrollReveal>
 
-            <h2
-              id="highlights-heading"
-              className="max-w-2xl text-4xl font-black tracking-[-0.06em] sm:text-5xl lg:text-6xl"
-            >
-              More than content.
-              <br />
-              <span className="text-black/35">It&apos;s campus culture.</span>
-            </h2>
-          </div>
-
-          <p className="max-w-sm text-sm leading-7 text-black/55">
-            Conversations, personalities, games and entertainment.
-            There&apos;s always something happening on the Avenue.
-          </p>
+          <ScrollReveal variant="right" delay={0.12}>
+            <p className="max-w-sm text-sm leading-7 text-black/55">
+              Conversations, personalities, games and entertainment.
+              There&apos;s always something happening on the Avenue.
+            </p>
+          </ScrollReveal>
         </div>
 
-        <ExpandableBentoGrid items={highlights} />
+        <ScrollReveal variant="scale" delay={0.12} duration={0.8}>
+          <ExpandableBentoGrid items={highlights} />
+        </ScrollReveal>
       </div>
     </section>
   );

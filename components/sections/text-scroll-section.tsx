@@ -5,11 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 
 const words = ["CAMPUS.", "CULTURE.", "UNFILTERED."];
 
-function TextLine({
-  reverse = false,
-}: {
-  reverse?: boolean;
-}) {
+function TextLine({ reverse = false }: { reverse?: boolean }) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -27,7 +23,8 @@ function TextLine({
         repeat: Infinity,
         repeatType: "loop",
       }}
-      className="flex w-max items-center gap-6 whitespace-nowrap py-1 md:gap-10"
+      whileHover={shouldReduceMotion ? undefined : { opacity: 0.82 }}
+      className="group/marquee flex w-max items-center gap-6 whitespace-nowrap py-1 md:gap-10"
     >
       {[0, 1, 2, 3].map((copy) => (
         <div
@@ -38,9 +35,9 @@ function TextLine({
           {words.map((word, index) => (
             <span
               key={word}
-              className={`text-[clamp(3rem,9vw,8rem)] font-black uppercase leading-[0.85] tracking-[-0.075em] ${
+              className={`text-[clamp(3rem,9vw,8rem)] font-black uppercase leading-[0.85] tracking-[-0.075em] transition-colors duration-500 ${
                 reverse && index === 1
-                  ? "text-transparent"
+                  ? "text-transparent group-hover/marquee:text-[#101010]"
                   : "text-[#101010]"
               }`}
               style={

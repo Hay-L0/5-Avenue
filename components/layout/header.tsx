@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -88,17 +87,17 @@ const navigation = [
     eyebrow: "This is your platform too",
     heading: "Don't just watch. Be part of it.",
     description:
-      "Bring your personality, ideas and opinions. Find out how to take part in a 5th Avenue production.",
+      "Bring your personality, ideas and opinions. Get in touch with the team about taking part in a 5th Avenue production.",
     links: [
       {
         label: "Join a production",
-        description: "Put yourself forward to be featured.",
-        href: "/#participate",
+        description: "Get in touch about being featured.",
+        href: "/#contact",
       },
       {
         label: "Suggest an idea",
-        description: "Share a topic, game or challenge.",
-        href: "/#participate",
+        description: "Share a topic, game or challenge with the team.",
+        href: "/#contact",
       },
     ],
   },
@@ -200,6 +199,7 @@ export function Header() {
           onClick={() => {
             setActiveMenu(null);
             setMobileOpen(false);
+            setMobileActive(null);
           }}
         >
           <Image
