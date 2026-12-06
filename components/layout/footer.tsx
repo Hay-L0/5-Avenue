@@ -92,7 +92,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div id="socials" className="scroll-mt-20">
             <p className="mb-6 text-[10px] font-bold tracking-[0.2em] text-white/40">
               FOLLOW THE CULTURE
             </p>

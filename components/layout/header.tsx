@@ -227,7 +227,7 @@ export function Header() {
                 aria-controls="color-nav-panel"
                 onMouseEnter={() => activateMenu(item.key)}
                 onFocus={() => activateMenu(item.key)}
-                onClick={() => toggleMenu(item.key)}
+                onClick={() => activateMenu(item.key)}
               >
                 <ScrambleText trigger="hover" duration={450}>
                   {item.label}
