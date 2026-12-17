@@ -4,9 +4,12 @@ import { ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 
 const navigation = [
-  { label: "Home", href: "#top" },
-  { label: "About", href: "#about" },
-  { label: "Highlights", href: "#shows" },
+  { label: "Home", href: "/#top" },
+  { label: "About", href: "/#about" },
+  { label: "Highlights", href: "/#shows" },
+  { label: "Latest Drops", href: "/#latest-drops" },
+  { label: "Participate", href: "/participate" },
+  { label: "Community", href: "/community" },
 ];
 
 const platforms = [
@@ -26,7 +29,7 @@ export function Footer() {
     >
       <div className="flex items-center justify-between">
         <Link
-          href="#top"
+          href="/#top"
           className="group/brand text-xl font-black uppercase tracking-[-0.06em]"
         >
           {siteConfig.shortName}
@@ -56,8 +59,8 @@ export function Footer() {
             </span>
           </h2>
 
-          <a
-            href={siteConfig.contactPhoneHref}
+          <Link
+            href="/contact"
             className="group/contact mt-10 inline-flex items-center gap-5 border border-[#FFD400] bg-transparent px-6 py-4 text-xs font-black uppercase tracking-widest text-[#FFD400] transition-all duration-300 hover:-translate-y-1 hover:bg-[#FFD400] hover:text-[#101010] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFD400] active:translate-y-0"
           >
             TALK TO THE TEAM
@@ -65,7 +68,7 @@ export function Footer() {
               size={17}
               className="transition-transform duration-300 group-hover/contact:-translate-y-1 group-hover/contact:translate-x-1"
             />
-          </a>
+          </Link>
         </div>
 
         <div className="grid grid-cols-2 gap-10">

@@ -78,6 +78,7 @@ const navigation = [
       },
     ],
   },
+
   {
     key: "participate",
     label: "Participate",
@@ -87,17 +88,22 @@ const navigation = [
     eyebrow: "This is your platform too",
     heading: "Don't just watch. Be part of it.",
     description:
-      "Bring your personality, ideas and opinions. Get in touch with the team about taking part in a 5th Avenue production.",
+      "Bring your personality, ideas and opinions. Appear in our productions, join the creative team or share something with the community.",
     links: [
       {
-        label: "Join a production",
-        description: "Get in touch about being featured.",
-        href: "/#contact",
+        label: "Be part of a production",
+        description: "Apply to appear in 5th Avenue content.",
+        href: "/participate",
       },
       {
-        label: "Suggest an idea",
-        description: "Share a topic, game or challenge with the team.",
-        href: "/#contact",
+        label: "Join the production team",
+        description: "Get involved behind the scenes.",
+        href: "/participate",
+      },
+      {
+        label: "Share your thoughts",
+        description: "Leave a comment or suggestion.",
+        href: "/community",
       },
     ],
   },
@@ -120,7 +126,12 @@ const navigation = [
       {
         label: "Contact & enquiries",
         description: "Get in touch with the team.",
-        href: "/#contact",
+        href: "/contact",
+      },
+      {
+        label: "Community comments",
+        description: "Share your opinion with the Avenue.",
+        href: "/community",
       },
     ],
   },
@@ -233,10 +244,7 @@ export function Header() {
                   {item.label}
                 </ScrambleText>
 
-                <span
-                  className="color-nav__trigger-line"
-                  aria-hidden="true"
-                />
+                <span className="color-nav__trigger-line" aria-hidden="true" />
               </button>
             );
           })}
@@ -379,10 +387,7 @@ export function Header() {
                     </ScrambleText>
                   </span>
 
-                  <span
-                    className="color-nav__mobile-symbol"
-                    aria-hidden="true"
-                  >
+                  <span className="color-nav__mobile-symbol" aria-hidden="true">
                     {isExpanded ? "−" : "+"}
                   </span>
                 </button>

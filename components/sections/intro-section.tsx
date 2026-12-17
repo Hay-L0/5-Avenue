@@ -43,7 +43,7 @@ export function IntroSection() {
           </div>
 
           <Link
-            href="#contact"
+            href="/participate"
             className="group/link relative inline-flex w-fit items-center gap-3 pb-3 text-xs font-bold uppercase tracking-[0.15em] text-[#101010] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B59A00]"
           >
             Be part of the story
