@@ -1,7 +1,9 @@
 
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { IconArrowUpRight } from "@/components/icons";
+import { AvenueSignOffMark } from "@/components/svg/avenue-illustrations";
 import { siteConfig } from "@/lib/site-config";
+import { BrandParticles } from "@/components/effects/BrandParticles";
 
 const navigation = [
   { label: "Home", href: "/#top" },
@@ -25,9 +27,17 @@ export function Footer() {
   return (
     <footer
       id="contact"
-      className="group/footer flex min-h-svh scroll-mt-20 flex-col justify-between bg-[#101010] px-6 py-12 text-white md:px-12 md:py-16 lg:px-20"
+      className="group/footer relative flex min-h-svh scroll-mt-20 flex-col justify-between overflow-hidden bg-[#101010] px-5 py-12 text-white sm:px-8 md:py-16 lg:px-10 xl:px-20"
     >
-      <div className="flex items-center justify-between">
+      <BrandParticles
+        surface="dark"
+        density="low"
+        corners={["top-left", "top-right", "bottom-left"]}
+        intensity={0.75}
+        seed={505}
+      />
+
+      <div className="relative z-10 flex flex-col items-start justify-between gap-2 text-left sm:flex-row">
         <Link
           href="/#top"
           className="group/brand text-xl font-black uppercase tracking-[-0.06em]"
@@ -43,13 +53,13 @@ export function Footer() {
         </span>
       </div>
 
-      <div className="grid gap-14 py-16 lg:grid-cols-[1.5fr_1fr] lg:items-end">
-        <div>
+      <div className="relative z-10 grid gap-14 py-16 text-left lg:grid-cols-[1.5fr_1fr] lg:items-end">
+        <div className="flex flex-col items-start">
           <p className="mb-6 text-xs font-bold tracking-[0.25em] text-[#FFD400]">
             THIS IS WHERE YOU COME IN.
           </p>
 
-          <h2 className="max-w-4xl text-[clamp(3.5rem,10vw,9rem)] font-black uppercase leading-[0.82] tracking-[-0.085em]">
+          <h2 className="max-w-4xl text-[clamp(3.2rem,10vw,9rem)] font-black uppercase leading-[0.84] tracking-[-0.085em]">
             THE STORY
             <br />
             DOESN&apos;T
@@ -64,14 +74,14 @@ export function Footer() {
             className="group/contact mt-10 inline-flex items-center gap-5 border border-[#FFD400] bg-transparent px-6 py-4 text-xs font-black uppercase tracking-widest text-[#FFD400] transition-all duration-300 hover:-translate-y-1 hover:bg-[#FFD400] hover:text-[#101010] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFD400] active:translate-y-0"
           >
             TALK TO THE TEAM
-            <ArrowUpRight
+            <IconArrowUpRight
               size={17}
               className="transition-transform duration-300 group-hover/contact:-translate-y-1 group-hover/contact:translate-x-1"
             />
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 gap-10">
+        <div className="grid grid-cols-2 gap-10 text-left">
           <div>
             <p className="mb-6 text-[10px] font-bold tracking-[0.2em] text-white/40">
               FIND YOUR WAY
@@ -79,13 +89,13 @@ export function Footer() {
 
             <ul className="space-y-4">
               {navigation.map((item) => (
-                <li key={item.label}>
+                <li key={item.label} className="flex justify-start">
                   <Link
                     href={item.href}
                     className="group/nav relative inline-flex items-center gap-2 text-sm font-semibold text-white/70 transition-colors duration-300 hover:text-[#FFD400] focus-visible:text-[#FFD400] focus-visible:outline-none"
                   >
                     {item.label}
-                    <ArrowUpRight
+                    <IconArrowUpRight
                       size={13}
                       className="opacity-0 transition-all duration-300 group-hover/nav:-translate-y-0.5 group-hover/nav:translate-x-0.5 group-hover/nav:opacity-100"
                     />
@@ -124,8 +134,9 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="flex flex-col justify-between gap-5 border-t border-white/15 pt-7 md:flex-row md:items-end">
+      <div className="relative z-10 flex flex-col items-start justify-between gap-5 border-t border-white/15 pt-7 text-left md:flex-row md:items-end">
         <div>
+          <AvenueSignOffMark className="mb-4" />
           <p className="text-2xl font-black uppercase tracking-[-0.06em]">
             CAMPUS. CULTURE. UNFILTERED.
           </p>

@@ -57,8 +57,7 @@ export function ScrollReveal({
       }
       viewport={{
         once,
-        amount: 0.18,
-        margin: "0px 0px -45px 0px",
+        amount: "some",
       }}
       transition={{
         duration: shouldReduceMotion ? 0 : duration,

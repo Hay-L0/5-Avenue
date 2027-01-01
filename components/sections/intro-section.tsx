@@ -1,31 +1,48 @@
 
-import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { IconArrowUpRight } from "@/components/icons";
+import { HairlineDraw, MaskReveal } from "@/components/motion/section-choreography";
+import { CampusStoryCompass } from "@/components/svg/avenue-illustrations";
+import { BrandParticles } from "@/components/effects/BrandParticles";
 
 export function IntroSection() {
   return (
     <section
-      className="group/intro bg-[#F4F4F0] px-5 py-24 sm:px-8 lg:py-32"
+      className="group/intro relative overflow-hidden bg-[#F4F4F0] px-5 py-24 sm:px-8 lg:px-10 lg:py-32"
       id="about"
     >
-      <div className="mx-auto grid max-w-[1180px] gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
-        <div>
+      <BrandParticles
+        surface="light"
+        density="low"
+        corners={["top-left", "top-right", "bottom-left"]}
+        intensity={0.8}
+        seed={202}
+      />
+
+      <div className="relative z-10 mx-auto grid max-w-[1180px] gap-12 text-left lg:grid-cols-[0.85fr_1.15fr] lg:gap-24">
+        <div className="flex flex-col items-start">
           <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-black/45">
             More than just content / 001
           </span>
 
-          <h2 className="mt-5 max-w-md text-5xl font-black leading-[0.95] tracking-[-0.075em] sm:text-6xl">
-            THIS IS
-            <br />
-            OUR
-            <br />
-            <span className="inline-block text-[#B59A00] transition-transform duration-500 ease-out group-hover/intro:translate-x-2">
-              CAMPUS.
-            </span>
-          </h2>
+          <MaskReveal>
+            <h2 className="mt-5 max-w-md text-5xl font-black leading-[0.95] tracking-[-0.075em] sm:text-6xl">
+              THIS IS
+              <br />
+              OUR
+              <br />
+              <span className="inline-block text-[#B59A00] transition-transform duration-500 ease-out group-hover/intro:translate-x-2">
+                CAMPUS.
+              </span>
+            </h2>
+          </MaskReveal>
+
+          <HairlineDraw className="mt-8 max-w-[180px]" colorClass="bg-[#101010]/20" delay={0.12} />
+
+          <CampusStoryCompass className="mt-8 hidden h-32 w-32 lg:block" />
         </div>
 
-        <div className="flex flex-col justify-between gap-8">
+        <div className="flex flex-col items-start justify-between gap-8">
           <div>
             <p className="max-w-[650px] text-xl font-semibold leading-relaxed tracking-tight sm:text-2xl">
               5th Avenue is a digital media and entertainment brand
@@ -51,7 +68,7 @@ export function IntroSection() {
             <span className="absolute bottom-0 left-0 h-px w-full origin-left bg-black/25 transition-transform duration-300 group-hover/link:scale-x-0" />
             <span className="absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 bg-[#B59A00] transition-transform duration-500 ease-out group-hover/link:scale-x-100" />
 
-            <ArrowUpRight
+            <IconArrowUpRight
               size={17}
               className="transition-transform duration-300 group-hover/link:-translate-y-1 group-hover/link:translate-x-1"
             />

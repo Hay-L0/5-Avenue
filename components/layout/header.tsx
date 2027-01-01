@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { IconArrowUpRight, IconClose, IconMenu } from "@/components/icons";
 import { siteConfig } from "@/lib/site-config";
 import { ScrambleText } from "@/components/ui/scramble-text";
 
@@ -158,15 +158,6 @@ export function Header() {
     });
   };
 
-  const toggleMenu = (key: MenuKey) => {
-    if (activeMenu === key) {
-      setActiveMenu(null);
-      return;
-    }
-
-    activateMenu(key);
-  };
-
   useEffect(() => {
     const handlePointerDown = (event: PointerEvent) => {
       if (!headerRef.current?.contains(event.target as Node)) {
@@ -263,7 +254,7 @@ export function Header() {
             setActiveMenu(null);
           }}
         >
-          {mobileOpen ? <X size={23} /> : <Menu size={23} />}
+          {mobileOpen ? <IconClose size={23} /> : <IconMenu size={23} />}
         </button>
       </div>
 
@@ -325,11 +316,7 @@ export function Header() {
                     </small>
                   </span>
 
-                  <ArrowUpRight
-                    size={21}
-                    strokeWidth={1.7}
-                    aria-hidden="true"
-                  />
+                  <IconArrowUpRight size={21} />
                 </Link>
               ))}
             </div>
@@ -416,7 +403,7 @@ export function Header() {
                         {link.label}
                       </ScrambleText>
 
-                      <ArrowUpRight size={18} aria-hidden="true" />
+                      <IconArrowUpRight size={18} />
                     </Link>
                   ))}
                 </div>

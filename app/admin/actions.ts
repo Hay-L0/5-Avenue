@@ -18,6 +18,13 @@ export async function loginAction(formData: FormData) {
     redirect("/admin/login?error=missing_fields");
   }
 
+  if (
+    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+  ) {
+    redirect("/admin/login?error=not_configured");
+  }
+
   const cookieStore = await cookies();
   const supabase = createClient(cookieStore);
 
@@ -42,6 +49,13 @@ export async function loginAction(formData: FormData) {
 }
 
 export async function logoutAction() {
+  if (
+    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+  ) {
+    redirect("/admin/login");
+  }
+
   const cookieStore = await cookies();
   const supabase = createClient(cookieStore);
 

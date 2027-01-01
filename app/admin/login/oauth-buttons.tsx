@@ -25,7 +25,16 @@ export default function OAuthButtons() {
     setLoadingProvider(provider);
     setError("");
 
-    const supabase = createClient();
+    let supabase;
+    try {
+      supabase = createClient();
+    } catch {
+      setError(
+        "Authentication is not configured. Set the Supabase environment variables to enable social sign-in."
+      );
+      setLoadingProvider(null);
+      return;
+    }
 
     const { data, error: oauthError } =
       await supabase.auth.signInWithOAuth({

@@ -16,6 +16,14 @@ export async function GET(request: Request) {
     return NextResponse.redirect(loginUrl);
   }
 
+  if (
+    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+  ) {
+    loginUrl.searchParams.set("error", "not_configured");
+    return NextResponse.redirect(loginUrl);
+  }
+
   const supabase = createClient(await cookies());
 
   const { error } = await supabase.auth.exchangeCodeForSession(code);

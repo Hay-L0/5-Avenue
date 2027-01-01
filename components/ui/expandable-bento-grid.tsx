@@ -2,9 +2,9 @@
 "use client";
 
 import React, { useEffect, useId, useRef, useState } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useOutsideClick } from "@/hooks/use-outside-click";
-import { X, ArrowUpRight } from "lucide-react";
+import { IconArrowUpRight, IconClose } from "@/components/icons";
 
 export interface BentoGridProps {
   items: {
@@ -25,6 +25,7 @@ export default function ExpandableBentoGrid({ items }: BentoGridProps) {
 
   const ref = useRef<HTMLDivElement>(null);
   const id = useId();
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
@@ -84,7 +85,7 @@ export default function ExpandableBentoGrid({ items }: BentoGridProps) {
                 aria-label="Close expanded card"
                 className="absolute right-4 top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-[#101010] text-white transition-colors duration-300 hover:bg-[#FFD400] hover:text-[#101010] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FFD400] active:scale-95"
               >
-                <X className="h-5 w-5" />
+                <IconClose size={20} />
               </motion.button>
 
               <motion.div
@@ -125,7 +126,7 @@ export default function ExpandableBentoGrid({ items }: BentoGridProps) {
                   )}
                 </div>
 
-                <ArrowUpRight className="mt-7 h-6 w-6 shrink-0 text-[#101010]" />
+                <IconArrowUpRight size={24} className="mt-7 shrink-0 text-[#101010]" />
               </div>
 
               <div className="min-h-0 overflow-y-auto px-5 py-5 sm:px-6">
@@ -145,7 +146,7 @@ export default function ExpandableBentoGrid({ items }: BentoGridProps) {
         )}
       </AnimatePresence>
 
-      <ul className="mx-auto grid w-full max-w-5xl grid-cols-1 items-start gap-3 sm:grid-cols-2 lg:gap-4">
+      <ul className="grid w-full grid-cols-1 items-start gap-3 sm:grid-cols-2 lg:gap-4">
         {items.map((item, index) => (
           <motion.li
             layoutId={`card-${item.title}-${id}`}
@@ -162,29 +163,33 @@ export default function ExpandableBentoGrid({ items }: BentoGridProps) {
                   setActive(item);
                 }
               }}
-              whileHover={{
-                y: -5,
-                rotate: index % 2 === 0 ? -0.35 : 0.35,
-              }}
-              whileTap={{ scale: 0.985 }}
+              whileHover={
+                shouldReduceMotion
+                  ? undefined
+                  : {
+                      y: -5,
+                      rotate: index % 2 === 0 ? -0.35 : 0.35,
+                    }
+              }
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
               transition={{
                 type: "spring",
                 stiffness: 320,
                 damping: 24,
               }}
-              className={`group relative flex min-h-[112px] w-full items-center justify-between overflow-hidden rounded-2xl border border-black/10 bg-[#F4F4F0] p-4 text-left transition-colors duration-300 hover:border-[#101010] hover:bg-[#FFD400] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B59A00] sm:min-h-[130px] sm:p-5 ${
-                item.className ?? ""
+              className={`group relative flex min-h-[112px] w-full items-center justify-between overflow-hidden rounded-2xl border border-black/10 p-4 text-left transition-colors duration-300 hover:border-[#FFD400] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B59A00] sm:min-h-[130px] sm:p-5 ${
+                item.className ?? "bg-[#F4F4F0] text-[#101010] hover:bg-[#FFD400]"
               }`}
             >
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full border border-black/10 transition-transform duration-700 ease-out group-hover:scale-[1.8]"
+                className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full border border-current opacity-10 transition-transform duration-700 ease-out group-hover:scale-[1.8]"
               />
 
               <div className="relative flex min-w-0 items-center gap-4">
                 <motion.div
                   layoutId={`image-${item.title}-${id}`}
-                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#101010] p-3 text-[#FFD400] transition-all duration-300 group-hover:rotate-[-6deg] group-hover:bg-white group-hover:text-[#101010] sm:h-16 sm:w-16"
+                  className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-[#101010] p-3 text-[#FFD400] transition-all duration-300 group-hover:rotate-[-6deg] group-hover:scale-105 group-hover:border-[#FFD400] sm:h-16 sm:w-16"
                 >
                   {item.icon}
                 </motion.div>
@@ -192,7 +197,7 @@ export default function ExpandableBentoGrid({ items }: BentoGridProps) {
                 <div className="min-w-0">
                   <motion.h3
                     layoutId={`title-${item.title}-${id}`}
-                    className="text-base font-black uppercase tracking-tight text-[#101010] sm:text-lg"
+                    className="text-base font-black uppercase tracking-tight text-current sm:text-lg"
                   >
                     {item.title}
                   </motion.h3>
@@ -200,7 +205,7 @@ export default function ExpandableBentoGrid({ items }: BentoGridProps) {
                   {item.subtitle && (
                     <motion.p
                       layoutId={`description-${item.title}-${id}`}
-                      className="mt-1 text-xs leading-relaxed text-[#666] transition-colors duration-300 group-hover:text-[#292929] sm:text-sm"
+                      className="mt-1 text-xs leading-relaxed text-current opacity-70 transition-opacity duration-300 group-hover:opacity-90 sm:text-sm"
                     >
                       {item.subtitle}
                     </motion.p>
@@ -208,8 +213,8 @@ export default function ExpandableBentoGrid({ items }: BentoGridProps) {
                 </div>
               </div>
 
-              <div className="relative ml-3 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-black/10 text-[#101010] transition-all duration-300 group-hover:rotate-45 group-hover:border-[#101010] group-hover:bg-[#101010] group-hover:text-[#FFD400]">
-                <ArrowUpRight className="h-4 w-4" />
+              <div className="relative ml-3 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-current/25 text-current transition-all duration-300 group-hover:rotate-45 group-hover:border-white/25 group-hover:bg-[#101010] group-hover:text-[#FFD400]">
+                <IconArrowUpRight size={16} />
               </div>
 
               <span className="sr-only">

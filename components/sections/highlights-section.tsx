@@ -1,12 +1,15 @@
 import {
-  Gamepad2,
-  Laugh,
-  MessageSquare,
-  Mic2,
-} from "lucide-react";
+  IconComedy,
+  IconDebate,
+  IconGame,
+  IconMic,
+} from "@/components/icons";
 import ExpandableBentoGrid from "../ui/expandable-bento-grid";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { ScrambleText } from "@/components/ui/scramble-text";
+import { CultureOrbitStamp } from "@/components/svg/avenue-illustrations";
+import { RiveObject } from "@/components/rive/rive-object";
+import { BrandParticles } from "@/components/effects/BrandParticles";
 
 const highlights = [
   {
@@ -15,7 +18,7 @@ const highlights = [
     subtitle: "Different opinions. One campus.",
     description:
       "The conversations happening around campus deserve a platform. Explore discussions, contrasting opinions and the perspectives that make our community interesting.",
-    icon: <MessageSquare strokeWidth={1.2} />,
+    icon: <IconDebate size={24} />,
     className: "bg-[#FFD400] text-[#101010] hover:bg-[#f0c900]",
     content: (
       <div className="space-y-5">
@@ -38,7 +41,7 @@ const highlights = [
     subtitle: "Meet the people behind the stories.",
     description:
       "Every student has a story, a perspective or something worth sharing. We bring those voices forward through conversations with interesting people across Bells University.",
-    icon: <Mic2 strokeWidth={1.2} />,
+    icon: <IconMic size={24} />,
     className: "bg-[#101010] text-white hover:bg-[#202020]",
     content: (
       <div className="space-y-5">
@@ -61,7 +64,7 @@ const highlights = [
     subtitle: "The campus is the playground.",
     description:
       "From spontaneous challenges to competitive games, this is where students get involved, have fun and create the moments everyone ends up talking about.",
-    icon: <Gamepad2 strokeWidth={1.2} />,
+    icon: <IconGame size={24} />,
     className: "bg-[#F4F4F0] text-[#101010] hover:bg-[#e9e9e3]",
     content: (
       <div className="space-y-5">
@@ -84,7 +87,7 @@ const highlights = [
     subtitle: "Because campus life is never boring.",
     description:
       "The funny moments, unexpected situations and personalities that make university life memorable. A space for entertainment, humour and good energy.",
-    icon: <Laugh strokeWidth={1.2} />,
+    icon: <IconComedy size={24} />,
     className: "bg-[#FFFFFF] text-[#101010] hover:bg-[#f4f4f0]",
     content: (
       <div className="space-y-5">
@@ -108,13 +111,21 @@ export function HighlightsSection() {
     <section
       id="shows"
       aria-labelledby="highlights-heading"
-      className="bg-white px-4 py-20 text-[#101010] sm:px-6 sm:py-28 lg:px-10"
+      className="relative overflow-hidden bg-white px-5 py-20 text-[#101010] sm:px-8 sm:py-28 lg:px-10"
     >
-      <div className="mx-auto max-w-[1440px]">
-        <div className="mb-10 flex flex-col justify-between gap-6 sm:mb-14 sm:flex-row sm:items-end">
+      <BrandParticles
+        surface="light"
+        density="medium"
+        corners={["top-left", "top-right", "bottom-left", "bottom-right"]}
+        intensity={0.8}
+        seed={404}
+      />
+
+      <div className="relative z-10 mx-auto max-w-[1440px]">
+        <div className="mb-10 flex flex-col items-start justify-between gap-6 text-left sm:mb-14 sm:flex-row sm:items-end">
           <ScrollReveal variant="left">
-            <div>
-              <div className="mb-4 flex items-center gap-3">
+            <div className="flex flex-col items-start">
+              <div className="mb-4 flex items-center justify-start gap-3">
                 <span className="h-[3px] w-8 bg-[#FFD400]" />
                 <span className="text-[10px] font-bold uppercase tracking-[0.24em] text-black/50">
                   <ScrambleText trigger="inView" duration={500}>
@@ -137,10 +148,20 @@ export function HighlightsSection() {
           </ScrollReveal>
 
           <ScrollReveal variant="right" delay={0.12}>
-            <p className="max-w-sm text-sm leading-7 text-black/55">
-              Conversations, personalities, games and entertainment.
-              There&apos;s always something happening on the Avenue.
-            </p>
+            <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:gap-5">
+              <p className="max-w-sm text-sm leading-7 text-black/55">
+                Conversations, personalities, games and entertainment.
+                There&apos;s always something happening on the Avenue.
+              </p>
+              <RiveObject
+                src="/rive/culture-deck.riv"
+                stateMachines="CultureState"
+                label="Interactive 5th Avenue culture emblem"
+                className="flex h-16 w-16 shrink-0 items-center justify-center sm:h-20 sm:w-20"
+                available={false}
+                fallback={<CultureOrbitStamp />}
+              />
+            </div>
           </ScrollReveal>
         </div>
 

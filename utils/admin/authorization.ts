@@ -15,6 +15,14 @@ export type AdminContext = {
 };
 
 export async function getAdminContext(): Promise<AdminContext | null> {
+  if (
+    !process.env.NEXT_PUBLIC_SUPABASE_URL ||
+    !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+    !process.env.SUPABASE_SECRET_KEY
+  ) {
+    return null;
+  }
+
   // Verify the user's actual Supabase session.
   const cookieStore = await cookies();
   const supabase = createClient(cookieStore);

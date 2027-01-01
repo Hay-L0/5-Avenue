@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { loginAction } from "@/app/admin/actions";
 import OAuthButtons from "./oauth-buttons";
 import { getAdminContext } from "@/utils/admin/authorization";
+import { PageIntro } from "@/components/motion/page-intro";
 
 type LoginPageProps = {
   searchParams: Promise<{
@@ -17,6 +18,8 @@ const errorMessages: Record<string, string> = {
   not_admin: "This account does not have active administrator access.",
   oauth_failed: "Social sign-in failed. Please try again.",
   access_denied: "You do not have permission to access that page.",
+  not_configured:
+    "Authentication is not configured. Set the Supabase environment variables to enable admin sign-in.",
 };
 
 export default async function AdminLoginPage({
@@ -33,7 +36,7 @@ export default async function AdminLoginPage({
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-white px-6 py-12 text-[#101010]">
-      <div className="w-full max-w-md">
+      <PageIntro variant="minimal" className="w-full max-w-md">
         <div className="mb-10 text-center">
           <p className="mb-3 text-sm font-bold uppercase tracking-[0.3em] text-[#101010]/60">
             The 5th Avenue
@@ -119,7 +122,7 @@ export default async function AdminLoginPage({
         <p className="mt-8 text-center text-xs text-[#101010]/50">
           Authorized administrators only.
         </p>
-      </div>
+      </PageIntro>
     </main>
   );
 }

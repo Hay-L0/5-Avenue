@@ -2,6 +2,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import { BrandParticles } from "@/components/effects/BrandParticles";
 
 const words = ["CAMPUS.", "CULTURE.", "UNFILTERED."];
 
@@ -58,10 +59,17 @@ function TextLine({ reverse = false }: { reverse?: boolean }) {
 export function TextScrollSection() {
   return (
     <section
-      className="flex flex-col justify-center overflow-hidden bg-[#FFD400] py-10 md:py-14"
+      className="relative flex flex-col justify-center overflow-hidden bg-[#FFD400] py-10 md:py-14"
       aria-label="Campus. Culture. Unfiltered."
     >
-      <div className="flex flex-col gap-2 overflow-hidden">
+      <BrandParticles
+        surface="yellow"
+        density="low"
+        corners={["top-left", "bottom-right"]}
+        intensity={0.75}
+        seed={353}
+      />
+      <div className="relative z-10 flex flex-col gap-2 overflow-hidden">
         <TextLine />
         <TextLine reverse />
       </div>

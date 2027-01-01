@@ -2,7 +2,15 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Play, Clock, Video } from "lucide-react";
+import {
+  IconArrowUpRight,
+  IconClock,
+  IconPlay,
+  IconVideo,
+} from "@/components/icons";
+import { MaskReveal } from "@/components/motion/section-choreography";
+import { BroadcastSignalWave } from "@/components/svg/avenue-illustrations";
+import { BrandParticles } from "@/components/effects/BrandParticles";
 
 const categories = ["All", "Debates", "Interviews", "Challenges", "Behind the scenes"];
 
@@ -77,9 +85,9 @@ function VideoPlaceholder({
             featured ? "h-16 w-16" : "h-12 w-12"
           }`}
         >
-          <Play
-            fill="currentColor"
-            className={featured ? "ml-1 h-6 w-6" : "ml-0.5 h-4 w-4"}
+          <IconPlay
+            size={featured ? 24 : 16}
+            className={featured ? "ml-0.5" : ""}
           />
         </div>
 
@@ -89,8 +97,8 @@ function VideoPlaceholder({
       </div>
 
       <div className="absolute bottom-3 left-3 flex items-center gap-2">
-        <span className="rounded bg-black/60 px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-white/60 backdrop-blur-sm">
-          <Video className="mr-1 inline h-3 w-3" />
+        <span className="inline-flex items-center gap-1 rounded bg-black/60 px-2 py-1 text-[9px] font-bold uppercase tracking-wider text-white/60 backdrop-blur-sm">
+          <IconVideo size={12} />
           Video
         </span>
       </div>
@@ -113,21 +121,34 @@ export function LatestDropsSection() {
   return (
     <section
       id="latest-drops"
-      className="overflow-hidden bg-[#101010] px-5 py-24 text-white sm:px-8 lg:py-32"
+      className="relative overflow-hidden bg-[#101010] px-5 py-24 text-white sm:px-8 lg:px-10 lg:py-32"
     >
-      <div className="mx-auto max-w-[1180px]">
-        {/* Section heading */}
-        <div className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <div>
-            <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#FFD400]">
-              The content desk / 003
-            </span>
+      <BrandParticles
+        surface="dark"
+        density="low"
+        corners={["top-left", "top-right", "bottom-right"]}
+        intensity={0.75}
+        seed={303}
+      />
 
-            <h2 className="mt-4 text-5xl font-black leading-[0.9] tracking-[-0.075em] sm:text-6xl">
-              LATEST
-              <br />
-              FROM HERE.
-            </h2>
+      <div className="relative z-10 mx-auto max-w-[1180px]">
+        {/* Section heading */}
+        <div className="mb-12 flex flex-col items-start justify-between gap-6 text-left sm:flex-row sm:items-end">
+          <div>
+            <div className="flex items-center justify-start gap-3">
+              <span className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#FFD400]">
+                The content desk / 003
+              </span>
+              <BroadcastSignalWave />
+            </div>
+
+            <MaskReveal>
+              <h2 className="mt-4 text-5xl font-black leading-[0.9] tracking-[-0.075em] sm:text-6xl">
+                LATEST
+                <br />
+                FROM HERE.
+              </h2>
+            </MaskReveal>
           </div>
 
           <p className="max-w-sm text-sm leading-7 text-white/50">
@@ -146,8 +167,8 @@ export function LatestDropsSection() {
             </span>
           </div>
 
-          <div className="flex flex-col items-start">
-            <div className="mb-5 flex flex-wrap items-center gap-3 text-[9px] font-bold uppercase tracking-[0.16em] text-white/40">
+          <div className="flex flex-col items-start text-left">
+            <div className="mb-5 flex flex-wrap items-center justify-start gap-3 text-[9px] font-bold uppercase tracking-[0.16em] text-white/40">
               <span className="text-[#FFD400]">Featured video</span>
               <span>·</span>
               <span>Coming soon</span>
@@ -164,7 +185,7 @@ export function LatestDropsSection() {
               automatically.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-4 border-t border-white/15 pt-5 text-[10px] font-semibold uppercase tracking-wider text-white/40">
+            <div className="mt-7 flex flex-wrap items-center justify-start gap-4 border-t border-white/15 pt-5 text-[10px] font-semibold uppercase tracking-wider text-white/40">
               <span>Category</span>
               <span className="text-white/20">/</span>
               <span>Date published</span>
@@ -174,14 +195,14 @@ export function LatestDropsSection() {
 
             <div className="mt-7 inline-flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.16em] text-[#FFD400]">
               <span>Featured content slot</span>
-              <ArrowUpRight size={16} />
+              <IconArrowUpRight size={16} />
             </div>
           </div>
         </div>
 
         {/* Feed heading and category filters */}
         <div className="mb-7 flex flex-col justify-between gap-6 border-t border-white/15 pt-8">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col items-start justify-between gap-2 text-left sm:flex-row sm:items-end">
             <div>
               <span className="text-[9px] font-bold uppercase tracking-[0.2em] text-white/35">
                 Explore the archive
@@ -196,7 +217,7 @@ export function LatestDropsSection() {
             </span>
           </div>
 
-          <div className="flex gap-2 overflow-x-auto pb-2">
+          <div className="flex flex-wrap justify-start gap-2 pb-2 sm:flex-nowrap sm:overflow-x-auto">
             {categories.map((category) => {
               const isActive = activeCategory === category;
 
@@ -231,7 +252,7 @@ export function LatestDropsSection() {
                 </span>
 
                 <span className="flex items-center gap-1 text-[9px] font-medium uppercase tracking-wider text-white/30">
-                  <Clock size={11} />
+                  <IconClock size={11} />
                   {video.date}
                 </span>
               </div>
@@ -252,7 +273,7 @@ export function LatestDropsSection() {
         </div>
 
         {/* Future backend note */}
-        <div className="mt-16 flex flex-col justify-between gap-4 border-t border-white/15 pt-6 sm:flex-row sm:items-center">
+        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-6 text-left sm:flex-row">
           <p className="max-w-xl text-[10px] leading-6 text-white/35">
             Content previews are structural placeholders. Video uploads,
             thumbnails, metadata, categories and playback links will be
